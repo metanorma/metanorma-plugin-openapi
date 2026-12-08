@@ -31,7 +31,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "ceradoc", "~> 3.0.1"
   spec.add_dependency "ceradoc-adoc", "~> 2.0.38"
   spec.add_dependency "ceradoc-markdown", "~> 1.0.18"
-  spec.add_dependency "lutaml-model", "~> 0.8.214", "!= 0.8.215"
+  spec.add_dependency "lutaml-model", "~> 0.8.214", "!= 0.8.215", "!= 0.8.216"
   spec.add_dependency "lutaml-openapi", "~> 0.1.7"
 
   spec.metadata["rubygems_mfa_required"] = "true"
