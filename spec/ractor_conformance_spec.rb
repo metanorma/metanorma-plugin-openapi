@@ -28,11 +28,15 @@ RSpec.describe "Ractor conformance" do
 
   # Runs the Renderer public API in the worker: the Renderer constant
   # autoloads there, then the OpenAPI text is parsed and rendered.
-  def render_in_ractor(yaml)
+  # `args` travels as the Ractor argument and `source` is the Ruby
+  # expression the worker reads the OpenAPI text from: a fixture goes
+  # as its path and is read in the worker (the whole text would
+  # overflow the Windows command line), an inline document as `a[0]`.
+  def render_in_ractor(args, source)
     in_child_ractor(
-      yaml,
+      args,
       "renderer = Metanorma::Plugin::Openapi::Renderer; " \
-      "doc = Lutaml::Openapi.parse(a[0]); " \
+      "doc = Lutaml::Openapi.parse(#{source}); " \
       "renderer.new(doc).render",
     )
   end
@@ -40,7 +44,7 @@ RSpec.describe "Ractor conformance" do
   it "renders the OGC API - Features fixture in a non-main Ractor" do
     fixture = File.expand_path("fixtures/ogcapi-features-1-oas31.yaml",
                                __dir__)
-    result = render_in_ractor(File.read(fixture))
+    result = render_in_ractor(fixture, "File.read(a[0])")
 
     expect(result).to start_with(
       "== Building Blocks specified in OGC API - Features - Part 1: Core",
@@ -53,7 +57,7 @@ RSpec.describe "Ractor conformance" do
   end
 
   it "renders schemas and paths of an inline document in a non-main Ractor" do
-    result = render_in_ractor(<<~YAML)
+    yaml = <<~YAML
       openapi: 3.1.0
       info:
         title: Features in a Ractor
@@ -69,6 +73,7 @@ RSpec.describe "Ractor conformance" do
           get:
             summary: Collections
     YAML
+    result = render_in_ractor(yaml, "a[0]")
 
     expect(result).to start_with("== Features in a Ractor")
     expect(result).to include("API version: 3.1.0")
