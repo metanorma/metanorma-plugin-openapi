@@ -17,3 +17,17 @@ of the document (TOC and cross-references included).
 CommonMark descriptions are converted to AsciiDoc through the coradoc
 monorepo when present; otherwise they pass through with the inline
 link bridge applied.
+
+## Registration
+
+metanorma compiles documents in non-main Ractors, so the plugin is
+registered in the main Ractor before any worker spawns:
+
+```ruby
+require "metanorma/plugin/openapi"
+Metanorma::Plugin::Openapi.register_extension!
+```
+
+That call registers the Asciidoctor extension group and resolves the
+gem's autoloads in one place. Calling it from a non-main Ractor raises
+`Ractor::IsolationError`.
