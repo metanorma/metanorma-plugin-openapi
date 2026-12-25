@@ -126,10 +126,10 @@ module Metanorma
 
         def to_asciidoc(markdown)
           adoc = convert_markdown(markdown)
-          # ceradoc-markdown does not convert CommonMark links yet (they
-          # pass through raw); bridge the dominant inline form to
+          # Ceradoc's Markdown converter does not convert CommonMark links
+          # yet (they pass through raw); bridge the dominant inline form to
           # AsciiDoc's https://url[text]. Remove once ceradoc grows
-          # native link support (metanorma/coradoc issue to follow).
+          # native link support.
           adoc.gsub(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/) do
             "#{Regexp.last_match(2)}[#{Regexp.last_match(1)}]"
           end
