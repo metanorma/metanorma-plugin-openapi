@@ -21,8 +21,6 @@ module Metanorma
       # end reaches the same splice through the Ceradoc before_parse hook
       # ({ModelHook}).
       class Preprocessor < ::Asciidoctor::Extensions::Preprocessor
-        OPENAPI_ATTRS = Splicer::OPENAPI_ATTRS
-
         def process(document, reader)
           base = ::File.dirname(document.attributes["docfile"] || ".")
           ::Asciidoctor::Reader.new(
