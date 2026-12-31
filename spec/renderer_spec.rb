@@ -63,11 +63,6 @@ RSpec.describe Metanorma::Plugin::Openapi::Renderer do
     expect(adoc).to include("=== GET /map/tiles")
     expect(adoc).to include("Retrieves a map tile")
   end
-
-  it "exposes the Asciidoctor preprocessor class for metanorma activation" do
-    expect(Metanorma::Plugin::Openapi::Preprocessor.superclass)
-      .to be(Asciidoctor::Extensions::Preprocessor)
-  end
 end
 
 RSpec.describe "OGC corpus rendering (metanorma-ogc#153 acceptance)" do

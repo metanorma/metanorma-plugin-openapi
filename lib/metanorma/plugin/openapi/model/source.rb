@@ -9,7 +9,7 @@ module Metanorma
         # Source-text preprocessing for the model front end: the
         # `[openapi,path=...]` directive replaced by the renderer's sections
         # before Ceradoc parses the document. Relative paths resolve against
-        # the document's docfile directory, as in the legacy preprocessor.
+        # the document's docfile directory.
         class Source
           def initialize(docfile: nil)
             @docfile = docfile

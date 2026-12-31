@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "asciidoctor"
 require "metanorma/plugin/openapi"
 
 RSpec.configure do |config|
